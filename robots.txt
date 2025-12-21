@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+# If you deploy under a subpath, update this to the full absolute URL.
+Sitemap: /sitemap.xml
+

@@ -1,0 +1,93 @@
+<!--
+  Template file (not linked in sitemap). Copy to create a new category page.
+  Keep pages lightweight for SEO and speed.
+-->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Category — PromptForge</title>
+    <meta name="description" content="Category page for PromptForge prompt generator." />
+    <meta name="robots" content="index,follow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Category — PromptForge" />
+    <meta property="og:description" content="PromptForge category page with sample prompts." />
+    <meta property="og:image" content="../assets/og-card.svg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body data-category="writing">
+    <header class="site-header">
+      <div class="container">
+        <nav class="nav">
+          <a class="brand" href="../" aria-label="PromptForge home">
+            <span class="brand-mark" aria-hidden="true"></span>
+            <span class="brand-text">PromptForge</span>
+          </a>
+          <div class="nav-links">
+            <a href="../#main">Generator</a>
+            <a href="../#categories">Categories</a>
+            <a href="../#samples">Samples</a>
+          </div>
+        </nav>
+        <div class="hero">
+          <h1>Category name</h1>
+          <p class="hero-sub">Short SEO description.</p>
+          <div class="hero-cta">
+            <a class="btn primary" href="../?cat=writing#main">Generate a writing prompt</a>
+            <a class="btn ghost" href="../#categories">Browse categories</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="card">
+        <div class="card-header">
+          <h2>Quick prompt recipe</h2>
+          <p class="muted">Copy this structure, then fill in the blanks.</p>
+        </div>
+        <pre style="margin: 14px 0 0; border-radius: 14px; border: 1px solid var(--border); padding: 12px; background: rgba(0,0,0,0.18); white-space: pre-wrap; font-family: var(--mono); font-size: 12.5px;">You are a [ROLE].
+
+Goal: [WHAT YOU WANT]
+Context: [DETAILS + CONSTRAINTS]
+Must include: [REQUIREMENTS]
+Avoid: [FAIL MODES]
+
+Output format: [BULLETS / STEPS / TABLE / JSON]
+Quality: Ask up to 3 clarifying questions if needed, then deliver the final answer.</pre>
+      </section>
+
+      <section class="section">
+        <div class="section-header">
+          <h2>Sample prompts</h2>
+          <p class="muted">Click “Load into generator” or copy instantly.</p>
+        </div>
+        <div class="samples" id="samples-list"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <div class="brand footer-brand">
+            <span class="brand-mark" aria-hidden="true"></span>
+            <span class="brand-text">PromptForge</span>
+          </div>
+          <p class="muted small">Fast prompt generator with categories and samples.</p>
+        </div>
+        <div class="footer-links">
+          <a href="../">Home</a>
+          <a href="../sitemap.xml">Sitemap</a>
+          <a href="../robots.txt">Robots</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="../app.js" defer></script>
+  </body>
+</html>
+

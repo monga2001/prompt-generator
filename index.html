@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+
+    <title>PromptForge — Ultra-fast Prompt Generator (Categories + Samples)</title>
+    <meta
+      name="description"
+      content="Generate high-quality AI prompts in seconds using a proven prompt recipe. Browse categories, load sample prompts, customize tone and format, then copy instantly."
+    />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="PromptForge — Ultra-fast Prompt Generator" />
+    <meta
+      property="og:description"
+      content="A unique prompt generator built for speed: categories, samples, and a prompt recipe that produces better prompts instantly."
+    />
+    <meta property="og:image" content="./assets/og-card.svg" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="./site.webmanifest" />
+    <link rel="stylesheet" href="./styles.css" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "PromptForge",
+        "description": "Ultra-fast prompt generator with categories and sample prompts.",
+        "url": "./",
+        "inLanguage": "en",
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": "./?q={search_term_string}",
+          "query-input": "required name=search_term_string"
+        }
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is PromptForge?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "PromptForge is a fast prompt generator that turns your goal, context, constraints, and output format into a clear, high-quality prompt you can copy instantly."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I get better results from AI prompts?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Specify a role, goal, context, constraints, and an output format. Add examples when possible, and ask the model to confirm assumptions before finalizing."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do you store my prompts?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Prompts are generated in your browser. If you choose to save recent prompts, they are stored locally on your device using localStorage."
+            }
+          }
+        ]
+      }
+    </script>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">Skip to generator</a>
+
+    <header class="site-header">
+      <div class="container">
+        <nav class="nav">
+          <a class="brand" href="./" aria-label="PromptForge home">
+            <span class="brand-mark" aria-hidden="true"></span>
+            <span class="brand-text">PromptForge</span>
+          </a>
+          <div class="nav-links">
+            <a href="#categories">Categories</a>
+            <a href="#samples">Sample prompts</a>
+            <a href="#faq">FAQ</a>
+          </div>
+        </nav>
+
+        <div class="hero">
+          <h1>Generate better prompts in seconds.</h1>
+          <p class="hero-sub">
+            A unique “prompt recipe” builder: pick a category, describe your goal, choose an output format, and copy a
+            polished prompt instantly.
+          </p>
+          <div class="hero-cta">
+            <a class="btn primary" href="#main">Start generating</a>
+            <button class="btn ghost" id="btn-randomize" type="button">Surprise me</button>
+          </div>
+          <p class="hero-note">
+            Tip: Press <kbd>⌘</kbd>/<kbd>Ctrl</kbd> + <kbd>Enter</kbd> to generate, <kbd>⌘</kbd>/<kbd>Ctrl</kbd> +
+            <kbd>C</kbd> to copy.
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="container">
+      <section class="card">
+        <div class="card-header">
+          <h2>Prompt Recipe Generator</h2>
+          <p class="muted">Fast defaults, optional depth. Build prompts that are specific, testable, and copy-ready.</p>
+        </div>
+
+        <div class="grid two">
+          <div class="field">
+            <label for="category">Category</label>
+            <select id="category" name="category"></select>
+          </div>
+
+          <div class="field">
+            <label for="tone">Tone</label>
+            <select id="tone" name="tone">
+              <option value="Direct and helpful">Direct and helpful</option>
+              <option value="Friendly and concise" selected>Friendly and concise</option>
+              <option value="Professional and formal">Professional and formal</option>
+              <option value="Playful and witty">Playful and witty</option>
+              <option value="Academic and rigorous">Academic and rigorous</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid two">
+          <div class="field">
+            <label for="goal">Your goal (what should the model accomplish?)</label>
+            <textarea
+              id="goal"
+              name="goal"
+              rows="3"
+              placeholder="Example: Draft a landing page headline and hero section for a budgeting app for freelancers."
+            ></textarea>
+          </div>
+
+          <div class="field">
+            <label for="context">Context (key details, constraints, preferences)</label>
+            <textarea
+              id="context"
+              name="context"
+              rows="3"
+              placeholder="Example: Audience: US freelancers. Brand voice: confident, simple. Avoid jargon."
+            ></textarea>
+          </div>
+        </div>
+
+        <div class="grid three">
+          <div class="field">
+            <label for="role">Model role</label>
+            <input id="role" name="role" type="text" placeholder="Example: Senior copywriter" />
+          </div>
+
+          <div class="field">
+            <label for="audience">Audience</label>
+            <input id="audience" name="audience" type="text" placeholder="Example: beginners, CTO, students..." />
+          </div>
+
+          <div class="field">
+            <label for="length">Length</label>
+            <select id="length" name="length">
+              <option value="Short">Short</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="Long">Long</option>
+            </select>
+          </div>
+        </div>
+
+        <details class="details">
+          <summary>Advanced controls (output format, checks, examples)</summary>
+          <div class="details-body">
+            <div class="grid two">
+              <div class="field">
+                <label for="format">Output format</label>
+                <select id="format" name="format">
+                  <option value="Bullet list" selected>Bullet list</option>
+                  <option value="Numbered steps">Numbered steps</option>
+                  <option value="Table">Table</option>
+                  <option value="JSON">JSON</option>
+                  <option value="Markdown document">Markdown document</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="quality">Quality checklist</label>
+                <select id="quality" name="quality">
+                  <option value="Basic" selected>Basic</option>
+                  <option value="Strict (ask clarifying questions)">Strict (ask clarifying questions)</option>
+                  <option value="Production (validate assumptions + edge cases)">Production (validate assumptions + edge cases)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid two">
+              <div class="field">
+                <label for="mustInclude">Must include</label>
+                <textarea id="mustInclude" rows="3" placeholder="Example: include 3 variations, include a CTA, include citations"></textarea>
+              </div>
+              <div class="field">
+                <label for="avoid">Avoid</label>
+                <textarea id="avoid" rows="3" placeholder="Example: avoid legal claims, avoid clichés, avoid emojis"></textarea>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="examples">Examples / references (optional)</label>
+              <textarea
+                id="examples"
+                rows="4"
+                placeholder="Paste examples, rough drafts, links, or a style snippet. The generator will turn this into a clean instruction block."
+              ></textarea>
+            </div>
+          </div>
+        </details>
+
+        <div class="actions">
+          <button class="btn primary" id="btn-generate" type="button">Generate prompt</button>
+          <button class="btn" id="btn-copy" type="button" disabled>Copy</button>
+          <button class="btn" id="btn-save" type="button" disabled>Save</button>
+          <button class="btn ghost" id="btn-share" type="button" disabled>Share</button>
+          <span class="status" id="status" role="status" aria-live="polite"></span>
+        </div>
+
+        <div class="field">
+          <label for="output">Your prompt (copy into ChatGPT, Claude, Gemini, etc.)</label>
+          <textarea id="output" rows="12" readonly placeholder="Your generated prompt will appear here."></textarea>
+          <p class="muted small">
+            This site runs locally in your browser. No prompt data is sent anywhere.
+          </p>
+        </div>
+      </section>
+
+      <section id="categories" class="section">
+        <div class="section-header">
+          <h2>Categories</h2>
+          <p class="muted">Each category has its own landing page with curated samples.</p>
+        </div>
+
+        <div class="category-grid" id="category-grid"></div>
+      </section>
+
+      <section id="samples" class="section">
+        <div class="section-header">
+          <h2>Sample prompts</h2>
+          <p class="muted">One click to load into the generator, then customize.</p>
+        </div>
+        <div class="samples" id="samples-list"></div>
+      </section>
+
+      <section class="section">
+        <div class="section-header">
+          <h2>Recent prompts</h2>
+          <p class="muted">Saved locally on this device. Clear anytime.</p>
+        </div>
+        <div class="recent">
+          <div class="recent-actions">
+            <button class="btn ghost" type="button" id="btn-clear-recents">Clear recents</button>
+          </div>
+          <div class="recent-list" id="recent-list"></div>
+        </div>
+      </section>
+
+      <section id="faq" class="section">
+        <div class="section-header">
+          <h2>FAQ</h2>
+        </div>
+        <div class="faq">
+          <details class="details">
+            <summary>Why is this generator “unique”?</summary>
+            <div class="details-body">
+              It uses a “prompt recipe” that’s optimized for results: role → goal → context → constraints → output
+              format → quality checks. You get structured prompts that models follow more reliably.
+            </div>
+          </details>
+          <details class="details">
+            <summary>Can I use this for image/video prompts?</summary>
+            <div class="details-body">
+              Yes. Select the “Image &amp; Video” category. The output includes subject, scene, lens/lighting, style,
+              negatives, and a clear delivery format.
+            </div>
+          </details>
+          <details class="details">
+            <summary>Does this work offline?</summary>
+            <div class="details-body">
+              Yes. It’s a static site; open it directly or run a tiny local server. Saving recents works offline too.
+            </div>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <div class="brand footer-brand">
+            <span class="brand-mark" aria-hidden="true"></span>
+            <span class="brand-text">PromptForge</span>
+          </div>
+          <p class="muted small">
+            Built for speed: no trackers, no external fonts, minimal JS.
+          </p>
+        </div>
+        <div class="footer-links">
+          <a href="./sitemap.xml">Sitemap</a>
+          <a href="./robots.txt">Robots</a>
+          <a href="./categories/writing.html">Writing</a>
+          <a href="./categories/coding.html">Coding</a>
+          <a href="./categories/marketing.html">Marketing</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>
