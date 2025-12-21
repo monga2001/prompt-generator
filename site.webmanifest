@@ -1,0 +1,18 @@
+{
+  "name": "PromptForge",
+  "short_name": "PromptForge",
+  "description": "Ultra-fast prompt generator with categories and samples.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0b0d12",
+  "theme_color": "#7c5cff",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "64x64",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
+

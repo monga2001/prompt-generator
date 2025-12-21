@@ -798,10 +798,11 @@ function init() {
   const params = readParams();
   setFormFromParams(params);
 
-  const cat = safeValue($("category")) || params.cat || document.body?.getAttribute("data-category") || "";
-  if ($("category")) $("category").value = cat || "writing";
+  const effectiveCat =
+    safeValue($("category")) || params.cat || document.body?.getAttribute("data-category") || "writing";
+  if ($("category")) $("category").value = effectiveCat || "writing";
 
-  renderSamples(safeValue($("category")));
+  renderSamples(effectiveCat);
   renderRecents();
   enableOutputActions(Boolean(safeValue($("output"))));
 
