@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Advanced BMI Calculator</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Advanced BMI Calculator</p>
+          <h1>Personalized Health Insights and Progress Tracking</h1>
+          <p class="lead">
+            Go beyond the basic BMI number with body fat estimates, ideal weight
+            ranges, calorie planning, and long term tracking. Data is saved
+            locally on this device.
+          </p>
+        </div>
+        <div class="hero-actions">
+          <button class="ghost" id="demo-fill" type="button">
+            Load sample data
+          </button>
+        </div>
+      </header>
+
+      <main>
+        <section id="calculator" class="card">
+          <h2>Advanced BMI Calculator</h2>
+          <form id="bmi-form" class="form-grid">
+            <div class="form-field">
+              <label for="weight">Weight (kg)</label>
+              <input id="weight" name="weight" type="number" min="1" step="0.1" required />
+            </div>
+            <div class="form-field">
+              <label for="height">Height (cm)</label>
+              <input id="height" name="height" type="number" min="50" step="0.1" required />
+            </div>
+            <div class="form-field">
+              <label for="age">Age (years)</label>
+              <input id="age" name="age" type="number" min="10" max="120" step="1" required />
+            </div>
+            <div class="form-field">
+              <label for="gender">Gender</label>
+              <select id="gender" name="gender" required>
+                <option value="">Select</option>
+                <option value="female">Female</option>
+                <option value="male">Male</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="waist">Waist circumference (cm)</label>
+              <input id="waist" name="waist" type="number" min="30" step="0.1" />
+              <span class="hint">Optional for waist to hip ratio</span>
+            </div>
+            <div class="form-field">
+              <label for="hip">Hip circumference (cm)</label>
+              <input id="hip" name="hip" type="number" min="30" step="0.1" />
+              <span class="hint">Optional for waist to hip ratio</span>
+            </div>
+            <div class="form-field">
+              <label for="activity">Activity level</label>
+              <select id="activity" name="activity" required>
+                <option value="">Select</option>
+                <option value="sedentary">Sedentary (desk job)</option>
+                <option value="light">Light (1-3 days/week)</option>
+                <option value="moderate">Moderate (3-5 days/week)</option>
+                <option value="active">Active (6-7 days/week)</option>
+                <option value="athlete">Athlete (twice daily)</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="goal">Fitness goal</label>
+              <select id="goal" name="goal" required>
+                <option value="">Select</option>
+                <option value="fat_loss">Fat loss</option>
+                <option value="maintenance">Maintenance</option>
+                <option value="muscle_gain">Muscle gain</option>
+                <option value="endurance">Endurance</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="equation">Calorie equation</label>
+              <select id="equation" name="equation" required>
+                <option value="mifflin">Mifflin-St Jeor</option>
+                <option value="harris">Harris-Benedict</option>
+              </select>
+              <span class="hint">Used to estimate basal metabolic rate</span>
+            </div>
+            <div class="form-actions">
+              <button class="primary" type="submit">Calculate</button>
+              <button id="save-entry" type="button">Save to dashboard</button>
+            </div>
+            <p class="form-note">
+              All calculations are estimates. Consult a healthcare professional
+              for medical guidance.
+            </p>
+            <div id="form-error" class="form-error" role="alert"></div>
+          </form>
+        </section>
+
+        <section id="results" class="card">
+          <h2>Results and Recommendations</h2>
+          <div class="result-grid">
+            <div class="result-card">
+              <h3>BMI</h3>
+              <p class="result-value" id="bmi-value">-</p>
+              <p class="result-meta" id="bmi-category">Complete the form</p>
+            </div>
+            <div class="result-card">
+              <h3>Body Fat Estimate</h3>
+              <p class="result-value" id="body-fat-value">-</p>
+              <p class="result-meta" id="body-fat-meta">Based on BMI, age, gender</p>
+            </div>
+            <div class="result-card">
+              <h3>Waist to Hip Ratio</h3>
+              <p class="result-value" id="waist-hip-value">-</p>
+              <p class="result-meta" id="waist-hip-category">Waist and hip needed</p>
+            </div>
+            <div class="result-card">
+              <h3>Ideal Weight Range</h3>
+              <p class="result-value" id="ideal-weight">-</p>
+              <p class="result-meta">Based on BMI 18.5 to 24.9</p>
+            </div>
+            <div class="result-card">
+              <h3>Daily Calories</h3>
+              <p class="result-value" id="tdee-value">-</p>
+              <p class="result-meta" id="bmr-value">BMR: -</p>
+              <p class="result-meta" id="target-calories">Target: -</p>
+            </div>
+            <div class="result-card">
+              <h3>Macro Targets</h3>
+              <p class="result-value" id="macro-protein">Protein: -</p>
+              <p class="result-meta" id="macro-carbs">Carbs: -</p>
+              <p class="result-meta" id="macro-fat">Fat: -</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="dashboard" class="card">
+          <h2>Personalized Dashboard</h2>
+          <p class="section-lead">
+            Create a local profile to save your entries and view trends over
+            time. Profiles are stored on this device only.
+          </p>
+          <div class="profile-controls">
+            <div class="form-field">
+              <label for="profile-name">Profile name</label>
+              <input id="profile-name" name="profile-name" type="text" placeholder="e.g. Jordan" />
+            </div>
+            <div class="profile-actions">
+              <button id="load-profile" type="button">Load profile</button>
+              <button id="clear-profile" type="button" class="ghost">Clear history</button>
+            </div>
+          </div>
+          <div class="profile-summary" id="profile-summary">
+            No profile loaded yet.
+          </div>
+          <div class="trend-grid">
+            <div class="trend-card">
+              <h3>BMI trend</h3>
+              <svg id="trend-bmi" viewBox="0 0 280 80" role="img" aria-label="BMI trend sparkline"></svg>
+            </div>
+            <div class="trend-card">
+              <h3>Weight trend</h3>
+              <svg id="trend-weight" viewBox="0 0 280 80" role="img" aria-label="Weight trend sparkline"></svg>
+            </div>
+            <div class="trend-card">
+              <h3>Body fat trend</h3>
+              <svg id="trend-bodyfat" viewBox="0 0 280 80" role="img" aria-label="Body fat trend sparkline"></svg>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Weight (kg)</th>
+                  <th>BMI</th>
+                  <th>Body fat %</th>
+                  <th>Waist/Hip</th>
+                  <th>Target kcal</th>
+                  <th>Goal</th>
+                </tr>
+              </thead>
+              <tbody id="history-table">
+                <tr>
+                  <td colspan="7">No saved entries yet.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="insights" class="card">
+          <h2>AI-Powered Insights</h2>
+          <p class="section-lead">
+            Insight highlights are generated from your latest inputs to guide
+            next steps.
+          </p>
+          <ul id="insight-list">
+            <li>Complete a calculation to see personalized guidance.</li>
+          </ul>
+        </section>
+
+        <section id="integrations" class="card">
+          <h2>Integration with Wearables and APIs</h2>
+          <div class="integration-grid">
+            <div class="integration-card">
+              <h3>Fitbit</h3>
+              <p>Sync steps, workouts, and weight automatically.</p>
+              <button type="button" class="ghost" disabled>Connect (soon)</button>
+            </div>
+            <div class="integration-card">
+              <h3>Apple Health</h3>
+              <p>Bring in body measurements and activity trends.</p>
+              <button type="button" class="ghost" disabled>Connect (soon)</button>
+            </div>
+            <div class="integration-card">
+              <h3>Google Fit</h3>
+              <p>Pull daily activity and calorie burn.</p>
+              <button type="button" class="ghost" disabled>Connect (soon)</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="community" class="card">
+          <h2>Community Features</h2>
+          <p class="section-lead">
+            Find groups with similar goals, share progress, and stay motivated.
+          </p>
+          <div class="community-grid">
+            <div class="community-card">
+              <h3>Fat loss crew</h3>
+              <p>Weekly check-ins, meal planning, and accountability.</p>
+            </div>
+            <div class="community-card">
+              <h3>Strength builders</h3>
+              <p>Progressive overload tips, recovery guidance, and challenges.</p>
+            </div>
+            <div class="community-card">
+              <h3>Endurance team</h3>
+              <p>Training plans, pace tracking, and race prep.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="monetization" class="card">
+          <h2>Monetization Strategy</h2>
+          <div class="pricing-grid">
+            <div class="pricing-card">
+              <h3>Free</h3>
+              <p>Core calculator, local tracking, and basic insights.</p>
+              <p class="price">0</p>
+            </div>
+            <div class="pricing-card highlight">
+              <h3>Pro</h3>
+              <p>Advanced reports, personalized plans, and ad free experience.</p>
+              <p class="price">9.99 / month</p>
+            </div>
+            <div class="pricing-card">
+              <h3>Partner offers</h3>
+              <p>Affiliate product recommendations and sponsored content.</p>
+              <p class="price">Revenue share</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="content" class="card">
+          <h2>Content Hub</h2>
+          <p class="section-lead">
+            Browse expert tips, workout videos, and nutrition guides.
+          </p>
+          <div class="content-grid">
+            <article class="content-card">
+              <h3>Meal prep for busy weeks</h3>
+              <p>Build balanced plates in under 30 minutes.</p>
+            </article>
+            <article class="content-card">
+              <h3>Strength basics</h3>
+              <p>Learn the key lifts and proper form.</p>
+            </article>
+            <article class="content-card">
+              <h3>Cardio zones explained</h3>
+              <p>Optimize workouts by training intensity.</p>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <p>Built for personalized wellness planning.</p>
+      </footer>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
